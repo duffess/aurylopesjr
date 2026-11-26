@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nóbrega · Advocacia criminal</title>
+  <meta name="description" content="Dr. Vicente Nóbrega, advogado criminal: defesa em flagrantes, inquéritos e no Tribunal do Júri, com atendimento direto do advogado.">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e a cor de fundo ligam aqui, antes de qualquer arquivo;
+       a folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Até a abertura começar, a tela é só
+       o fundo escuro. Se o JS não subir em 4 s, a página aparece pronta. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var temas = { geada: '#0b0c0e', marfim: '#0e0c0a', ouro: '#0c0b09' };
+      var t = q.get('tema');
+      if (!temas[t]) t = 'geada';
+      d.dataset.tema = t;
+      d.style.backgroundColor = temas[t];
+      d.classList.add('js');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz) d.classList.add('reduzido');
+      // sem abertura: com ?pronto, com movimento reduzido ou chegando por um link de seção (#contato)
+      if (q.has('pronto') || reduz || location.hash.length > 1) d.classList.add('sem-entrada');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      setTimeout(function () { if (!window.__nobregaVivo) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    body { margin: 0; }
+    /* nada de transição no primeiro quadro: a trava sai depois de dois quadros (main.js) */
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+    /* o que entra pela abertura nasce escondido (só com JS) */
+    .js [data-parte] { visibility: hidden; }
+    /* o que entra pela rolagem nasce apagado (só com JS) */
+    .js [data-revela] { opacity: 0; }
+    /* a estátua em <img> só aparece se a geada (WebGL) não subir */
+    .js:not(.sem-geada) .hero__justica img { visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="/img/advogado.webp" fetchpriority="high">
+</head>
+<body>
+  <a class="pular" href="#manifesto">Pular para o conteúdo</a>
+  <!-- @secao topo -->
+  <main id="conteudo">
+    <!-- @secao hero -->
+    <!-- @secao manifesto -->
+    <!-- @secao atendimento -->
+    <!-- @secao atuacao -->
+    <!-- @secao advogado -->
+    <!-- @secao duvidas -->
+    <!-- @secao contato -->
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

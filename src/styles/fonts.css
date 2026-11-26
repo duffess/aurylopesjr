@@ -1,0 +1,9 @@
+/* As fontes da casa: GT Sectra, da Grilli Type (títulos, nomes, números e o nome gigante), e Libre Franklin (texto e
+   interface, livre, pelo Fontsource). Para publicar, confira a licença web da Sectra.
+   A GT America de teste ficou de fora: a versão trial troca as letras acentuadas pela letra sem acento.
+   A Sectra só tem o peso regular, sem itálico: a ênfase (<em>) é feita pela cor, e nada fica em itálico falso. */
+@font-face { font-family: 'GT Sectra'; src: url('../fonts/gt-sectra-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+html { font-synthesis: none; }
+/* algarismos retos: a Sectra vem com algarismos de texto, que sobem e descem da linha (OAB, números do card).
+   Precisa do !important porque o atalho "font:" de cada peça zera o font-variant-numeric. */
+*, *::before, *::after { font-variant-numeric: lining-nums !important; }

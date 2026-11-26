@@ -1,0 +1,15 @@
+Flat two-color graphic, vertical 2:3 frame: a solid pure-white (#FFFFFF) silhouette of a classical statue of Lady Justice (Justitia) on a pure black (#000000) background.
+
+The figure: frontal view, standing upright and still. Her head and the middle of her body are exactly on the vertical center line of the frame. Hair gathered in a classical bun. She is blindfolded: the blindfold is a thin black band cut straight across the white head at eye level, and the two short ribbon tails of its knot fly out to one side of the head. A discreet nose and mouth.
+
+Both arms are raised, like a wide open V:
+- her right arm (on the viewer's left) is raised and bent, the hand at the height of her temple, about one head-width away from the head. It holds a straight sword upright, the blade pointing straight up, the tip well above her head;
+- her left arm (on the viewer's right) is raised and bent, the hand a little higher than the top of her head. It holds a balance scale by its ring: the short beam hangs level at the height of the top of her head, and the two shallow pans hang from it on short chains and end at the height of her chin. The scale stays clear of the head, about one head-width away from it.
+
+Everything she holds is above her shoulders. From the chest down there is only the robe: a long draped Greek robe with a belt at the waist, falling to the feet as one compact, solid, wide column, a little wider toward the base, with a few bold folds drawn as thin black cut lines (negative space), like a stencil or a woodcut. No drapery hanging at the sides, no cape, nothing sticking out below the shoulders. She stands on a low round pedestal.
+
+The whole figure, including the sword tip, both scale pans and the pedestal, is inside the frame with an empty black margin of about 5% on every side. Nothing is cropped.
+
+Style: clean vector stencil with only two flat colors, the pure white shape and the pure black of the background and of the cut lines. The white shape touches the black background directly: there is NO contour line, NO outline and NO stroke drawn around the figure, and NO halo or glow around it; the background is perfectly flat black from corner to corner. Crisp, smooth contours. No gradients, no gray, no shading, no texture, no drop shadow, no 3D. Bold, simple, monumental and elegant, like the emblem of a museum.
+
+No text, no letters, no numbers, no frame, no border, no logo, no watermark.

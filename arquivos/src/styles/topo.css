@@ -1,0 +1,18 @@
+/* O topo fica sobre o hero, sem faixa: marca à esquerda, quatro ligações e um botão à direita. */
+.topo { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: calc(40 * var(--u)); padding: max(16px, calc(24 * var(--u))) var(--m); border-bottom: 1px solid transparent; transition: translate 0.55s var(--out), background-color 0.4s var(--out), border-color 0.4s var(--out), padding 0.4s var(--out); }
+/* descendo a página, some; subindo, volta como uma faixa de vidro fosco (motion/topo.js) */
+.topo.some { translate: 0 -105%; }
+.topo.vidro { padding-top: max(10px, calc(12 * var(--u))); padding-bottom: max(10px, calc(12 * var(--u))); background: color-mix(in srgb, var(--fundo) 62%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15); border-bottom-color: var(--fio); }
+/* navegador sem desfoque de fundo: a faixa fica quase opaca, para o texto da página não atravessar o topo */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .topo.vidro { background: color-mix(in srgb, var(--fundo) 94%, transparent); } }
+.topo__marca { display: flex; flex-direction: column; gap: 0.32em; margin-right: auto; line-height: 1; transition: opacity var(--dur-m) var(--out); }
+.topo__nome { font: italic 400 max(22px, calc(26 * var(--u)))/1 var(--serifa); color: var(--titulo); letter-spacing: -0.01em; }
+.topo__ramo { font: 600 max(12px, calc(11.5 * var(--u)))/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--apoio); }
+.topo__marca:active { opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) { .topo__marca:hover { opacity: 0.72; } }
+.topo__menu { display: flex; gap: calc(32 * var(--u)); font: 500 max(14px, calc(15 * var(--u)))/1 var(--sans); }
+
+@media (max-width: 899px) {
+  .topo { padding-top: calc(16 * var(--u)); padding-bottom: calc(12 * var(--u)); gap: calc(12 * var(--u)); }
+  .topo__menu { display: none; }
+}

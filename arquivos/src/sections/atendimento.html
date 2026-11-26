@@ -1,0 +1,35 @@
+<!-- COMO FUNCIONA O ATENDIMENTO: seção comum, com rolagem normal. O título e a frase de apoio em cima; três passos em
+     células com fio, lado a lado; a linha do plantão fecha o quadro. Para mais um passo, copie um <li class="passo">
+     e troque o número de colunas de .passos em styles/atendimento.css. -->
+<section class="atendimento" id="atendimento" aria-labelledby="atendimento-titulo">
+  <div class="cont">
+    <header class="atendimento__cabeca">
+      <h2 class="titulo-2" id="atendimento-titulo" data-revela>Como funciona <em>o atendimento</em></h2>
+      <p class="atendimento__apoio" data-revela>Do primeiro contato ao fim do processo, quem atende, explica e defende sou eu.</p>
+    </header>
+
+    <div class="atendimento__quadro" data-revela-grupo>
+      <ol class="passos">
+        <li class="passo" data-revela>
+          <p class="passo__topo"><span class="passo__n" aria-hidden="true">1</span><span class="passo__quando">A qualquer hora</span></p>
+          <h3 class="passo__titulo">Primeiro contato</h3>
+          <p class="passo__texto">Você liga ou escreve e conta o que aconteceu. A conversa é sigilosa, mesmo que você não me contrate.</p>
+        </li>
+        <li class="passo" data-revela>
+          <p class="passo__topo"><span class="passo__n" aria-hidden="true">2</span><span class="passo__quando">No mesmo dia</span></p>
+          <h3 class="passo__titulo">Análise do caso</h3>
+          <p class="passo__texto">Leio o auto de prisão, o inquérito ou a intimação e explico, sem rodeios, o que pode acontecer e quais são os caminhos.</p>
+        </li>
+        <li class="passo" data-revela>
+          <p class="passo__topo"><span class="passo__n" aria-hidden="true">3</span><span class="passo__quando">Do começo ao fim</span></p>
+          <h3 class="passo__titulo">Defesa</h3>
+          <p class="passo__texto">Combinamos os honorários por escrito e eu assumo o caso: delegacia, audiência de custódia, processo e júri.</p>
+        </li>
+      </ol>
+      <div class="plantao" data-revela>
+        <p class="plantao__texto">Prisão em flagrante? <em>O plantão atende 24 horas, todos os dias.</em></p>
+        <a class="botao" href="#contato"><span>Chamar o plantão</span></a>
+      </div>
+    </div>
+  </div>
+</section>

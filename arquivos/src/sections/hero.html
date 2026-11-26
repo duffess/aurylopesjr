@@ -1,0 +1,33 @@
+<section class="hero" id="topo" aria-labelledby="hero-titulo">
+  <!-- a geada: a silhueta da Justiça desenhada em WebGL, nítida em cima e fosca para baixo -->
+  <canvas class="hero__geada" aria-hidden="true"></canvas>
+
+  <div class="hero__palco">
+    <!-- a cena: a estátua e o advogado, um grupo só (as medidas dos dois ficam em --c) -->
+    <div class="hero__cena">
+      <!-- a vaga da estátua: a geada lê esta caixa; a <img> só aparece se o WebGL não subir -->
+      <div class="hero__justica" aria-hidden="true">
+        <img src="/img/justica.svg" alt="" width="1024" height="1536" decoding="async">
+      </div>
+      <div class="hero__figura" data-parte="figura">
+        <img class="hero__retrato" src="/img/advogado.webp" alt="Dr. Vicente Nóbrega de terno, com os braços cruzados" width="1024" height="1536" fetchpriority="high" decoding="async">
+        <img class="hero__retrato hero__retrato--geada" src="/img/advogado.webp" alt="" aria-hidden="true" width="1024" height="1536" decoding="async">
+      </div>
+    </div>
+
+    <h1 class="hero__titulo" id="hero-titulo" data-parte="titulo">
+      <span class="hero__metade hero__metade--e"><span class="hero__palavra" data-palavra>Advogado</span></span>
+      <span class="hero__metade hero__metade--d"><span class="hero__palavra" data-palavra>criminal</span></span>
+    </h1>
+
+    <p class="hero__nome hero__nome--e" data-parte="texto">Dr. Vicente Nóbrega</p>
+    <p class="hero__nome hero__nome--d" data-parte="texto">OAB 148.302 <span aria-hidden="true">·</span> desde 2003</p>
+
+    <p class="hero__apoio" data-parte="texto">Defesa em flagrantes, inquéritos e no Tribunal do Júri. Do primeiro telefonema à sentença, quem atende é o próprio advogado.</p>
+
+    <div class="hero__acoes" data-parte="texto">
+      <a class="botao" href="#contato"><span>Falar com o advogado</span></a>
+      <p class="hero__plantao">Plantão para flagrantes, 24 horas</p>
+    </div>
+  </div>
+</section>

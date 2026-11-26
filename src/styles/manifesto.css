@@ -1,0 +1,12 @@
+/* MANIFESTO: a frase que conta o que está em jogo, no eixo da página. As palavras saem do fosco uma a uma, presas à
+   rolagem (motion/manifesto.js): parada no meio, a frase mostra umas palavras nítidas e as seguintes ainda foscas,
+   nunca uma letra cortada. */
+.manifesto { padding: calc(190 * var(--su)) var(--ms) calc(170 * var(--su)); }
+.manifesto__frase { max-width: calc(1000 * var(--su)); margin: 0 auto; text-align: center; font: 400 calc(46 * var(--su))/1.26 var(--serifa); letter-spacing: -0.014em; color: var(--titulo); text-wrap: balance; }
+.manifesto__frase em { font-style: normal; color: var(--enfase); }
+.manifesto .pal { display: inline-block; }
+
+@media (max-width: 899px) {
+  .manifesto { padding: calc(110 * var(--su)) var(--ms) calc(96 * var(--su)); }
+  .manifesto__frase { font-size: calc(27 * var(--su)); line-height: 1.3; }
+}

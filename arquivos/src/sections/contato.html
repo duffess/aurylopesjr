@@ -1,0 +1,32 @@
+<section class="contato" id="contato" data-fecho aria-labelledby="contato-titulo">
+  <div class="cont contato__grade">
+    <div class="contato__cabeca">
+      <h2 class="contato__titulo" id="contato-titulo" data-revela>Fale agora<br><em>com o advogado</em></h2>
+      <p class="contato__apoio" data-revela>O plantão para flagrantes atende 24 horas. O que você contar aqui é sigiloso.</p>
+      <div class="contato__vias" data-revela>
+        <a class="botao" href="https://wa.me/5500900000000" rel="noopener"><span>Chamar no WhatsApp</span></a>
+        <a class="elo contato__fone" href="tel:+5500900000000">(00) 90000-0000</a>
+      </div>
+    </div>
+
+    <form class="ficha" data-revela novalidate aria-label="Pedir um retorno">
+      <div class="campo">
+        <label class="campo__rotulo" for="f-nome">Seu nome</label>
+        <input class="campo__entrada" id="f-nome" name="nome" type="text" autocomplete="name" required>
+        <p class="campo__erro" id="f-nome-erro" hidden>Diga como devo chamar você.</p>
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="f-fone">Telefone com DDD</label>
+        <input class="campo__entrada" id="f-fone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required>
+        <p class="campo__erro" id="f-fone-erro" hidden>Confira o telefone: faltam números.</p>
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="f-caso">O que aconteceu? <span>(se quiser adiantar)</span></label>
+        <textarea class="campo__entrada" id="f-caso" name="caso" rows="2"></textarea>
+      </div>
+      <button class="botao ficha__enviar" type="submit"><span>Pedir um retorno</span></button>
+      <p class="ficha__nota">Retorno no mesmo dia.</p>
+      <p class="ficha__ok" role="status" hidden>Recebido. Eu retorno ainda hoje pelo telefone que você deixou.</p>
+    </form>
+  </div>
+</section>

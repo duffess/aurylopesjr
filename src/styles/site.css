@@ -1,0 +1,16 @@
+/* Folha única do site, ligada no <head> do index.html (segura a primeira pintura até chegar). Importada pelo JS, no
+   dev do Vite ela só entraria depois dos módulos e a página apareceria crua por um instante. */
+@import '@fontsource-variable/libre-franklin/wght.css';
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './topo.css';
+@import './hero.css';
+@import './manifesto.css';
+@import './atendimento.css';
+@import './atuacao.css';
+@import './obras.css';
+@import './advogado.css';
+@import './duvidas.css';
+@import './contato.css';
+@import './rodape.css';

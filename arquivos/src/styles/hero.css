@@ -1,0 +1,130 @@
+/* HERO. No computador, uma cena de 1440 × 840 (em --u) presa ao pé e ao meio da tela:
+   - a geada (canvas WebGL, por trás de tudo): a silhueta da Justiça, nítida em cima e fosca para baixo;
+   - o título em duas metades iguais, uma de cada lado, encostadas no miolo;
+   - o advogado recortado, por cima do título, saindo de dentro da forma;
+   - o nome, o apoio e o botão em volta.
+   No celular (no fim do arquivo) a cena fica em cima e o título, empilhado, entra por cima do pé da foto.
+   Os números ficam nas variáveis abaixo. A estátua e o advogado são medidos em --c (a unidade da cena); a geada, em
+   unidades da estátua, a partir do topo do quadro dela. */
+
+.hero {
+  --c: var(--u);
+  /* a estátua: altura do quadro do desenho (1536 px) e onde fica o topo do quadro */
+  --j-alt: 1751;
+  --j-topo: -172;
+  /* o advogado: altura da foto e quanto ela desce além do pé da cena */
+  --f-alt: 500;
+  --f-desce: 0;
+  /* onde o retrato começa a ficar fosco (fração da altura da foto) e onde some de vez */
+  --f-foco: 0.69;
+  --f-some: 97%;
+  /* o título: tamanho, topo da linha e o vão do miolo */
+  --t-tam: 145;
+  --t-topo: 530;
+  --miolo: 352;
+  /* a geada, em unidades da estátua (as mesmas de --j-alt), do topo do quadro dela para baixo: */
+  --g-alt: var(--j-alt);
+  --g-foco-0: 472;   /* onde o desfoque começa (o queixo) */
+  --g-foco-1: 832;   /* onde chega ao máximo */
+  --g-sigma: 88;     /* o desfoque máximo */
+  --g-curva: 1.25;   /* > 1: demora a começar */
+  --g-some-0: 944;   /* onde a forma começa a sumir no fundo */
+  --g-some-1: 1002;  /* onde some de vez (um pouco antes do pé do hero, para não sobrar degrau na divisa) */
+  --g-grao: 0.14;    /* quanto do desfoque vira grão solto */
+  --g-giro: 1;       /* 1 = a espiral gira em cada ponto (grão fino); 0 = desfoque liso */
+  --g-cheia: 5;      /* desfoque em que a figura maciça toma o lugar do desenho com cortes */
+  --g-apaga: 0;      /* quanto a forma perde de luz onde a geada pesa */
+
+  position: relative; height: 100svh; min-height: calc(600 * var(--u)); overflow: clip; background: var(--fundo); color: var(--texto);
+}
+.hero__geada { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__palco { position: absolute; left: 50%; bottom: 0; width: calc(1440 * var(--u)); height: calc(840 * var(--u)); margin-left: calc(-720 * var(--u)); --px: 0; --py: 0; }
+.hero__cena { position: absolute; inset: 0; pointer-events: none; }
+
+/* a vaga da estátua (a geada desenha aqui; o eixo do corpo dela fica no meio da cena) */
+.hero__justica { position: absolute; top: calc(var(--j-topo) * var(--c)); height: calc(var(--j-alt) * var(--c)); aspect-ratio: var(--j-prop, 1024 / 1536); left: calc(50% - var(--j-alt) * var(--c) * var(--j-eixo, 0.3213)); }
+.hero__justica img { width: 100%; height: 100%; }
+
+/* o advogado: nítido em cima; para baixo, uma cópia fosca entra por cima e os dois somem na luz da forma */
+.hero__figura { position: absolute; z-index: 2; left: 50%; bottom: calc(var(--f-desce) * -1 * var(--c)); height: calc(var(--f-alt) * var(--c)); aspect-ratio: 1024 / 1536; --foco: var(--f-foco); --b: 9; translate: calc(-50% + var(--px) * -8 * var(--u)) calc(var(--py) * -4 * var(--u)); }
+.hero__retrato { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--retrato-filtro);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--foco) * 100% + 6%), transparent calc(var(--foco) * 100% + 18%));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--foco) * 100% + 6%), transparent calc(var(--foco) * 100% + 18%)); }
+.hero__retrato--geada { filter: var(--retrato-filtro) blur(calc(var(--b) * var(--c)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--foco) * 100%), rgb(0 0 0 / 0.86) calc(var(--foco) * 100% + 12%), transparent var(--f-some));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--foco) * 100%), rgb(0 0 0 / 0.86) calc(var(--foco) * 100% + 12%), transparent var(--f-some)); }
+
+/* o título: duas metades da mesma largura de tinta, encostadas no miolo (motion/titulo.js iguala as duas) */
+.hero__titulo { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; font: 900 calc(var(--t-tam) * var(--u))/1 var(--display); text-transform: uppercase; color: var(--titulo); translate: calc(var(--px) * -4 * var(--u)) calc(var(--py) * -2 * var(--u)); }
+.hero__metade { position: absolute; top: calc(var(--t-topo) * var(--u)); display: block; white-space: nowrap; }
+.hero__metade--e { right: calc(50% + var(--miolo) * var(--u) / 2); }
+.hero__metade--d { left: calc(50% + var(--miolo) * var(--u) / 2); }
+/* a caixa da palavra tem folga em cima e embaixo (acento e pé das letras não são cortados pela máscara da abertura) */
+.hero__palavra { display: block; padding: 0.14em 0; letter-spacing: var(--ls, 0em); }
+.hero__metade--e .hero__palavra { margin-right: calc(-1 * (var(--ls, 0em) + var(--dir, 0em))); }
+.hero__metade--d .hero__palavra { margin-left: calc(-1 * var(--esq, 0em)); }
+/* na abertura a palavra sai de trás do advogado: revelada do miolo para fora, com borda fosca */
+.hero__metade--e .hero__palavra.abre { -webkit-mask-image: linear-gradient(to left, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140%)); mask-image: linear-gradient(to left, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140%)); }
+.hero__metade--d .hero__palavra.abre { -webkit-mask-image: linear-gradient(to right, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140%)); mask-image: linear-gradient(to right, #000 calc(var(--r, 0) * 140% - 40%), transparent calc(var(--r, 0) * 140%)); }
+
+/* os textos em volta: tudo encosta no miolo (os da esquerda alinhados à direita, os da direita à esquerda) */
+.hero__nome, .hero__apoio, .hero__acoes { position: absolute; z-index: 3; --beira: calc(50% + var(--miolo) * var(--u) / 2); }
+.hero__nome { top: calc((var(--t-topo) - 20) * var(--u)); font: italic 400 max(17px, calc(25 * var(--u)))/1 var(--serifa); color: var(--titulo); letter-spacing: -0.005em; white-space: nowrap; }
+.hero__nome--e { right: var(--beira); }
+.hero__nome--d { left: var(--beira); color: var(--texto); }
+.hero__apoio { top: calc((var(--t-topo) + var(--t-tam) + 24) * var(--u)); right: var(--beira); width: calc(372 * var(--u)); text-align: right; font: 400 max(15px, calc(17 * var(--u)))/1.5 var(--sans); color: var(--texto); text-wrap: pretty; }
+.hero__acoes { top: calc((var(--t-topo) + var(--t-tam) + 28) * var(--u)); left: var(--beira); display: flex; align-items: center; gap: calc(24 * var(--u)); }
+.hero__plantao { font: 500 max(13px, calc(14 * var(--u)))/1.35 var(--sans); color: var(--apoio); max-width: 11em; }
+
+/* sem WebGL: a estátua em <img>, com o pé sumindo no fundo */
+.sem-geada .hero__justica img { -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 58%); mask-image: linear-gradient(to bottom, #000 30%, transparent 58%); }
+
+/* CELULAR: a cena em cima (a estátua cabe inteira na largura, o advogado no meio dela), o título empilhado em duas
+   linhas da mesma largura por cima da foto, e o resto em coluna. A cena ocupa a sobra da tela: em tela alta o título
+   desce e os braços cruzados aparecem; em tela baixa a cena encolhe (--c) e o título sobe para o peito. O main.js
+   acerta --c pela sobra de verdade; a conta daqui (com --pe, a altura dos textos) vale até ele subir. */
+@media (max-width: 899px) {
+  .hero {
+    --pe: 473;
+    --c: clamp(calc(0.6 * var(--u)), calc((100svh - var(--pe) * var(--u)) / 360), var(--u));
+    --j-alt: 640;      /* a estátua inteira cabe na largura (a balança chega perto da borda direita) */
+    --j-topo: -2;
+    --f-alt: 330;
+    --f-topo: 178;
+    --t-tam: 92;
+    --g-foco-0: 176;
+    --g-foco-1: 312;
+    --g-sigma: 40;
+    --g-some-0: 272;
+    --g-some-1: 344;
+    --g-cheia: 3;
+    --g-grao: 0.1;
+    height: auto; min-height: 100svh;
+  }
+  .hero__palco { position: relative; left: auto; bottom: auto; width: 100%; height: auto; min-height: 100svh; margin: 0; padding: calc(58 * var(--u)) var(--m) calc(22 * var(--u)); display: flex; flex-direction: column; align-items: center; }
+  .hero__cena { position: relative; inset: auto; flex: 1 1 0; align-self: stretch; min-height: calc(216 * var(--u)); margin: 0 calc(-1 * var(--m)); }
+  .hero__figura { bottom: auto; top: calc(var(--f-topo) * var(--c)); translate: -50% 0; }
+  .hero__titulo { position: relative; inset: auto; z-index: 3; order: 1; display: flex; flex-direction: column; align-items: center; line-height: 0.86; translate: none; }
+  .hero__metade { position: static; }
+  .hero__palavra { padding: 0; }
+  /* empilhadas, cada palavra é só a sua tinta: as duas ficam da mesma largura, centradas */
+  .hero__metade--e .hero__palavra, .hero__metade--d .hero__palavra { margin-left: calc(-1 * var(--esq, 0em)); margin-right: calc(-1 * (var(--ls, 0em) + var(--dir, 0em))); -webkit-mask-image: none; mask-image: none; }
+  .hero__nome, .hero__apoio, .hero__acoes { position: relative; top: auto; left: auto; right: auto; }
+  .hero__nome { order: 2; font-size: calc(18 * var(--u)); }
+  .hero__nome--e { margin-top: calc(12 * var(--u)); }
+  .hero__nome--d { order: 3; margin-top: calc(6 * var(--u)); font-size: calc(15 * var(--u)); color: var(--apoio); }
+  .hero__apoio { order: 4; width: auto; max-width: 34ch; margin-top: calc(16 * var(--u)); text-align: center; font-size: calc(15.5 * var(--u)); line-height: 1.48; }
+  .hero__acoes { order: 5; align-self: stretch; flex-direction: column; gap: calc(11 * var(--u)); margin-top: calc(20 * var(--u)); }
+  .hero__acoes .botao { align-self: stretch; justify-content: center; --alt: calc(52 * var(--u)); font-size: calc(16 * var(--u)); }
+  .hero__plantao { max-width: none; font-size: calc(13.5 * var(--u)); }
+}
+/* celular de tela baixa (o iPhone com as barras do Safari abertas tem ~660 de altura): título menor, sem a linha
+   do plantão, vãos mais curtos */
+@media (max-width: 899px) and (max-height: 720px) {
+  .hero { --pe: 410; --t-tam: 80; }
+  .hero__plantao { display: none; }
+  .hero__nome--e { margin-top: calc(10 * var(--u)); }
+  .hero__apoio { margin-top: calc(12 * var(--u)); }
+  .hero__acoes { margin-top: calc(16 * var(--u)); }
+  .hero__palco { padding-bottom: calc(18 * var(--u)); }
+}

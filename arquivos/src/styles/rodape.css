@@ -1,0 +1,34 @@
+/* RODAPÉ: as colunas e, no pé, o nome da casa de ponta a ponta na mesma geada do hero: nítido em cima, fosco para
+   baixo, cortado pela base da página. */
+.rodape {
+  /* a geada do nome, em % da altura da caixa dele */
+  --g-alt: 100;
+  --g-foco-0: 46;
+  --g-foco-1: 122;
+  --g-sigma: 12;
+  --g-curva: 1.2;
+  --g-some-0: 400;
+  --g-some-1: 500;
+  --g-grao: 0.14;
+  position: relative; overflow: clip; color: var(--texto); border-top: 1px solid var(--fio);
+}
+.rodape__topo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: calc(48 * var(--su)); row-gap: calc(40 * var(--su)); padding: calc(64 * var(--su)) 0 calc(56 * var(--su)); font: 400 var(--f-apoio)/1.5 var(--sans); }
+.rodape__marca { display: flex; flex-direction: column; gap: 0.32em; justify-self: start; line-height: 1; transition: opacity var(--dur-m) var(--out); }
+.rodape__marca:active { opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) { html:not(.is-scrolling) .rodape__marca:hover { opacity: 0.72; } }
+.rodape__col { display: grid; gap: calc(12 * var(--su)); align-content: start; justify-items: start; }
+.rodape__col p { margin: 0; color: var(--apoio); }
+.rodape__legal { grid-column: 1 / -1; margin: 0; max-width: 46em; color: var(--apoio); font-size: var(--f-rotulo); }
+/* o nome: a caixa tem a proporção da tinta (motion/fecho.js põe --prop) e a cena corta o pé dela */
+.rodape__nome { position: relative; width: var(--larg); margin: 0 auto; aspect-ratio: var(--prop, 4.4); margin-bottom: calc(var(--larg) / var(--prop, 4.4) * -0.17); }
+.rodape__geada { position: absolute; left: 50%; top: calc(-10 * var(--su)); width: 100vw; height: calc(100% + 20 * var(--su)); translate: -50% 0; pointer-events: none; }
+.rodape__caixa { position: absolute; inset: 0; }
+
+@media (max-width: 899px) {
+  .rodape__topo { grid-template-columns: 1fr 1fr; padding: calc(48 * var(--su)) 0 calc(40 * var(--su)); }
+  .rodape__marca { grid-column: 1 / -1; }
+  .rodape__col { gap: 0; }
+  .rodape__col .elo { padding: 11px 0; }
+  .rodape__col .elo::after { bottom: 7px; }
+  .rodape__col p { padding: 11px 0; }
+}

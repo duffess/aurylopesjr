@@ -1,0 +1,82 @@
+/* Tokens da Nóbrega. As cores são papéis (fundo, forma, título, texto, apoio, cta), nunca o nome da cor: ?tema= troca
+   a paleta inteira, e a geada (WebGL) lê a cor da forma daqui.
+   Duas unidades de desenho:
+   --u   a escala de cena (o hero): 1 px de um quadro de 1440 × 840, acompanha a tela;
+   --su  a escala de site (as seções comuns): 1 px de verdade, só encolhe em tela estreita. */
+
+:root {
+  /* paleta "toga" (padrão): grafite quente, forma cor de osso, o vinho da beca no botão, retrato em preto e branco */
+  --fundo: #0d0b0b;
+  --forma: #ece4d8;        /* o templo */
+  --forma-fria: #d9cfc0;   /* a cor do templo onde a geada pesa */
+  --titulo: #f2ece3;
+  --texto: #c9c1b6;
+  --apoio: #928879;
+  --fio: rgb(236 228 216 / 0.15);
+  --cta: #7d1f2c;
+  --sobre-cta: #f2ece3;
+  --retrato-filtro: grayscale(1) contrast(1.08);
+  --enfase: #a3968a;       /* a parte em destaque dos títulos (a Sectra não tem itálico: a ênfase é a cor) */
+
+  --u: min(calc(100vw / 1440), calc(100svh / 840));
+  --m: max(20px, calc(44 * var(--u))); /* margem lateral das cenas */
+
+  /* a escala de site (seções comuns): 1 px de verdade a partir de 1280 de largura, só encolhe abaixo disso */
+  --su: min(1px, calc(100vw / 1280));
+  --ms: max(24px, calc(44 * var(--su)));  /* margem lateral das seções */
+  --larg: min(calc(100vw - 2 * var(--ms)), calc(1200 * var(--su))); /* largura do conteúdo */
+  --folga: calc(152 * var(--su));         /* entre seções */
+  --f-h2: calc(60 * var(--su));
+  --f-corpo: max(16px, calc(18 * var(--su)));
+  --f-apoio: max(14px, calc(15 * var(--su)));
+  --f-rotulo: max(12px, calc(13 * var(--su)));
+
+  --display: 'GT Sectra', Georgia, serif;
+  --sans: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serifa: 'GT Sectra', Georgia, serif;
+
+  /* curvas e tempos da casa (os mesmos do motion, em CSS) */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --io: cubic-bezier(0.65, 0, 0.2, 1);
+  --dur-s: 0.15s;  /* o clique */
+  --dur-b: 0.25s;  /* hover de botão */
+  --dur-m: 0.45s;  /* o fio das ligações */
+}
+
+/* "marfim": preto quente, forma cor de marfim, retrato em sépia leve */
+html[data-tema='marfim'] {
+  --fundo: #0e0c0a;
+  --forma: #f1eadb;
+  --forma-fria: #e6dcc8;
+  --titulo: #f5efe3;
+  --texto: #cdc5b6;
+  --apoio: #958c7c;
+  --cta: #f5efe3;
+  --sobre-cta: #0e0c0a;
+  --retrato-filtro: grayscale(1) sepia(0.22) contrast(1.05);
+}
+/* "ouro": preto quente, forma dourada, retrato em cor */
+html[data-tema='ouro'] {
+  --fundo: #0c0b09;
+  --forma: #d9bd8b;
+  --forma-fria: #c9a56a;
+  --titulo: #f4eee2;
+  --texto: #cbc3b4;
+  --apoio: #948a79;
+  --cta: #d9bd8b;
+  --sobre-cta: #0c0b09;
+  --retrato-filtro: saturate(0.82) contrast(1.03);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+    --m: calc(20 * var(--u));
+    --su: min(1px, calc(100vw / 390));
+    --ms: 20px;
+    --larg: calc(100vw - 40px);
+    --folga: calc(96 * var(--su));
+    --f-h2: calc(38 * var(--su));
+    --f-corpo: 16px;
+  }
+}

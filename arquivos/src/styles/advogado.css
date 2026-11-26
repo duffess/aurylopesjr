@@ -1,0 +1,42 @@
+/* O ADVOGADO: um card só. A foto vai de borda a borda e o pé dela derrete num fosco pesado, com grão, onde ficam o
+   nome, a frase, os dois números e o botão. O fosco são duas cópias da mesma foto, cada uma mais desfocada, com
+   máscaras em degradê (nítido em cima, borrão embaixo), e um véu escuro por baixo do texto. */
+.advogado { padding: var(--folga) 0; }
+.advogado__titulo { margin-bottom: calc(48 * var(--su)); text-align: center; }
+
+.perfil { position: relative; width: min(100%, calc(1040 * var(--su))); margin-inline: auto; aspect-ratio: 1040 / 620; overflow: hidden; border-radius: calc(6 * var(--su)); background: #0f1012; isolation: isolate; }
+.perfil__foto { position: absolute; inset: 0; }
+.perfil__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: var(--retrato-filtro); }
+.perfil__img--f1 { filter: var(--retrato-filtro) blur(calc(10 * var(--su)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 44%, #000 62%); mask-image: linear-gradient(to bottom, transparent 44%, #000 62%); }
+.perfil__img--f2 { filter: var(--retrato-filtro) blur(calc(34 * var(--su))); scale: 1.08;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 58%, #000 82%); mask-image: linear-gradient(to bottom, transparent 58%, #000 82%); }
+/* o véu que escurece o borrão sob o texto, e o grão (um ladrilho de ruído feito pelo motion/grao.js) */
+.perfil__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(11 12 14 / 0) 46%, rgb(11 12 14 / 0.42) 76%, rgb(11 12 14 / 0.62) 100%); }
+.perfil__grao { position: absolute; inset: 0; z-index: 1; background-image: var(--grao); background-size: 160px 160px; mix-blend-mode: overlay; opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000 70%); mask-image: linear-gradient(to bottom, transparent 40%, #000 70%); }
+
+.perfil__pe { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: calc(48 * var(--su)); align-items: start; padding: calc(36 * var(--su)) calc(40 * var(--su)); color: var(--titulo); }
+.perfil__nome { font: italic 400 calc(40 * var(--su))/1 var(--serifa); letter-spacing: -0.012em; color: var(--titulo); }
+.perfil__frase { margin-top: calc(12 * var(--su)); max-width: 27em; font: 400 max(15px, calc(16 * var(--su)))/1.45 var(--sans); color: rgb(255 255 255 / 0.86); text-wrap: pretty; }
+.perfil__numeros { display: flex; align-items: flex-start; gap: calc(40 * var(--su)); margin: 0; }
+.perfil__numeros div { display: flex; flex-direction: column-reverse; gap: calc(8 * var(--su)); }
+.perfil__numeros dd { margin: 0; font: 900 calc(52 * var(--su))/0.9 var(--display); color: var(--titulo); }
+.perfil__numeros, .perfil__botao { margin-top: calc(6 * var(--su)); }
+.perfil__numeros dt { max-width: 9em; font: 500 max(13px, calc(14 * var(--su)))/1.3 var(--sans); color: rgb(255 255 255 / 0.78); }
+
+@media (max-width: 899px) {
+  .advogado__titulo { margin-bottom: calc(32 * var(--su)); text-align: left; }
+  .perfil { aspect-ratio: 350 / 560; }
+  .perfil__img { object-position: 78% 20%; }
+  .perfil__img--f1 { -webkit-mask-image: linear-gradient(to bottom, transparent 32%, #000 50%); mask-image: linear-gradient(to bottom, transparent 32%, #000 50%); }
+  .perfil__img--f2 { -webkit-mask-image: linear-gradient(to bottom, transparent 44%, #000 66%); mask-image: linear-gradient(to bottom, transparent 44%, #000 66%); }
+  .perfil__foto::after { background: linear-gradient(to bottom, rgb(11 12 14 / 0) 34%, rgb(11 12 14 / 0.62) 62%, rgb(11 12 14 / 0.84) 100%); }
+  .perfil__grao { -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 56%); mask-image: linear-gradient(to bottom, transparent 30%, #000 56%); }
+  .perfil__pe { display: block; padding: calc(22 * var(--su)); }
+  .perfil__nome { font-size: calc(32 * var(--su)); }
+  .perfil__frase { margin-top: calc(10 * var(--su)); font-size: 15px; }
+  .perfil__numeros { margin: calc(18 * var(--su)) 0; gap: calc(28 * var(--su)); }
+  .perfil__numeros dd { font-size: calc(44 * var(--su)); }
+  .perfil__botao { width: 100%; justify-content: center; }
+}

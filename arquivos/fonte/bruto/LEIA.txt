@@ -1,0 +1,7 @@
+Aqui entram as imagens de origem (PNG), com estes nomes:
+  advogado-pronto.png    o retrato JÁ recortado, com fundo transparente (o caminho mais simples)
+  advogado.png           ou a foto de estúdio em fundo preto liso (o script tira o fundo)
+  advogado-recorte.png   fora do Mac: um recorte da foto acima, feito em qualquer removedor de fundo
+  escritorio.png         a foto do card "o advogado" (3:2, deitada)
+  justica.png            a estátua em desenho chapado, branco sobre preto (2:3, em pé); precisa do potrace
+Depois, da raiz do projeto: node arquivos/fonte/imagens.mjs   (ver arquivos/receitas/LEIA.md)

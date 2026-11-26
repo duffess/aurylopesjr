@@ -1,0 +1,33 @@
+/* ATUAÇÃO: as áreas em linhas grandes, com fio fino entre elas. Com o mouse, a linha sob o cursor fica em foco e as
+   outras ficam foscas (o mesmo desfoque da casa); no celular e na prévia, a lista inteira fica nítida. */
+.atuacao { padding: var(--folga) 0; }
+.atuacao__grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: calc(64 * var(--su)); align-items: start; }
+.atuacao__cabeca { position: sticky; top: calc(120 * var(--su)); display: grid; gap: calc(24 * var(--su)); }
+.atuacao__apoio { max-width: 22em; font: 400 var(--f-corpo)/1.5 var(--sans); color: var(--texto); text-wrap: pretty; }
+
+.areas { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--fio); }
+.area { border-bottom: 1px solid var(--fio); }
+/* a coluna da frase encolhe junto com a tela (264 px a partir de 1280 de largura): assim o nome mais comprido cabe
+   na coluna dele em qualquer largura do computador, sem passar por cima da frase */
+.area__linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, calc(264 * var(--su))) auto; column-gap: calc(32 * var(--su)); align-items: center; padding: calc(22 * var(--su)) 0; color: var(--texto); transition: opacity 0.22s var(--out), filter 0.22s var(--out); }
+.area__nome { font: 400 calc(50 * var(--su))/1 var(--display); letter-spacing: -0.02em; white-space: nowrap; color: var(--titulo); transition: translate 0.3s var(--out); }
+.area__texto { font: 400 max(15px, calc(16 * var(--su)))/1.45 var(--sans); color: var(--texto); text-wrap: pretty; }
+.area__seta { width: calc(13 * var(--su)); height: calc(13 * var(--su)); margin-right: calc(6 * var(--su)); border-top: 2px solid var(--titulo); border-right: 2px solid var(--titulo); transform: rotate(45deg); opacity: 0.4; transition: opacity 0.35s var(--out), translate 0.45s var(--out); }
+.area__linha:active { opacity: 0.6; }
+.area__linha:focus-visible { outline-offset: -2px; }
+.area__linha:focus-visible .area__nome { translate: calc(14 * var(--su)) 0; }
+.area__linha:focus-visible .area__seta { opacity: 1; translate: calc(6 * var(--su)) 0; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .areas:has(.area__linha:hover) .area__linha:not(:hover) { opacity: 0.42; filter: blur(calc(2.5 * var(--su))); }
+  html:not(.is-scrolling) .area__linha:hover .area__nome { translate: calc(14 * var(--su)) 0; }
+  html:not(.is-scrolling) .area__linha:hover .area__seta { opacity: 1; translate: calc(6 * var(--su)) 0; }
+}
+
+@media (max-width: 899px) {
+  .atuacao__grade { display: block; }
+  .atuacao__cabeca { position: static; margin-bottom: calc(36 * var(--su)); gap: calc(16 * var(--su)); }
+  .area__linha { grid-template-columns: minmax(0, 1fr) auto; row-gap: calc(8 * var(--su)); padding: calc(20 * var(--su)) 0; }
+  .area__nome { font-size: calc(38 * var(--su)); white-space: normal; }
+  .area__texto { grid-column: 1; grid-row: 2; font-size: 15px; }
+  .area__seta { grid-column: 2; grid-row: 1; }
+}

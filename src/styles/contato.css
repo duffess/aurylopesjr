@@ -1,0 +1,44 @@
+/* CONTATO: o fecho. À esquerda o convite e as duas vias (WhatsApp e telefone); à direita a ficha de três campos,
+   em linhas de fio. Estados da ficha: foco (o fio acende), preenchido, erro (o texto diz como resolver) e enviado. */
+.contato { padding: var(--folga) 0 calc(120 * var(--su)); }
+.contato__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: calc(80 * var(--su)); align-items: start; }
+.contato__titulo { margin: 0; font: 400 calc(80 * var(--su))/1 var(--serifa); letter-spacing: -0.024em; color: var(--titulo); text-wrap: balance; }
+.contato__titulo em { font-style: normal; color: var(--enfase); }
+.contato__apoio { margin-top: calc(28 * var(--su)); max-width: 26em; font: 400 var(--f-corpo)/1.5 var(--sans); color: var(--texto); text-wrap: pretty; }
+.contato__vias { display: flex; align-items: center; gap: calc(28 * var(--su)); margin-top: calc(36 * var(--su)); }
+.contato__vias .botao { --alt: max(52px, calc(56 * var(--su))); font-size: max(16px, calc(17 * var(--su))); }
+.contato__fone { font: 500 max(16px, calc(18 * var(--su)))/1 var(--sans); color: var(--titulo); }
+
+.ficha { position: relative; display: grid; gap: calc(22 * var(--su)); padding-top: calc(8 * var(--su)); }
+.campo { position: relative; display: grid; gap: calc(8 * var(--su)); }
+.campo__rotulo { font: 500 max(13px, calc(14 * var(--su)))/1 var(--sans); color: var(--apoio); transition: color 0.3s var(--out); }
+.campo__rotulo span { opacity: 0.7; }
+.campo__entrada { width: 100%; padding: calc(10 * var(--su)) 0 calc(12 * var(--su)); border: 0; border-bottom: 1px solid var(--fio); border-radius: 0; background: none; outline: none; resize: none; font: 400 max(17px, calc(19 * var(--su)))/1.35 var(--sans); color: var(--titulo); caret-color: var(--titulo); transition: border-color 0.3s var(--out), box-shadow 0.3s var(--out); }
+.campo__entrada:focus-visible { border-bottom-color: var(--titulo); box-shadow: 0 1px 0 var(--titulo); }
+.campo:focus-within .campo__rotulo { color: var(--titulo); }
+.campo__entrada:not(:placeholder-shown):not(:focus) { border-bottom-color: rgb(255 255 255 / 0.4); }
+.campo.tem-erro .campo__entrada { border-bottom-color: #ff8a80; box-shadow: 0 1px 0 #ff8a80; }
+.campo__erro { margin: 0; font: 500 max(13px, calc(14 * var(--su)))/1.3 var(--sans); color: #ffb4ab; }
+.ficha__enviar { justify-self: start; margin-top: calc(8 * var(--su)); border: 0; cursor: pointer; }
+.ficha__nota { margin: 0; font: 400 var(--f-apoio)/1.4 var(--sans); color: var(--apoio); }
+/* enviado: os campos somem no fosco e a confirmação entra no lugar */
+.ficha__ok { position: absolute; inset: 0; margin: 0; display: grid; place-items: center start; font: 400 calc(30 * var(--su))/1.25 var(--serifa); color: var(--titulo); text-wrap: balance; }
+.ficha__ok[hidden] { display: none; }
+.ficha.enviada > :not(.ficha__ok) { opacity: 0; filter: blur(calc(8 * var(--su))); pointer-events: none; transition: opacity 0.5s var(--out), filter 0.5s var(--out); }
+.ficha.enviada .ficha__ok { animation: sai-do-fosco 0.9s var(--out) 0.25s both; }
+@keyframes sai-do-fosco { from { opacity: 0; filter: blur(10px); translate: 0 12px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+.ficha.enviando .ficha__enviar { opacity: 0.6; pointer-events: none; }
+
+@media (max-width: 899px) {
+  .contato { padding-bottom: calc(72 * var(--su)); }
+  .contato__grade { display: block; }
+  .contato__titulo { font-size: calc(46 * var(--su)); }
+  .contato__apoio { margin-top: calc(20 * var(--su)); }
+  .contato__vias { flex-direction: column; align-items: stretch; gap: calc(18 * var(--su)); margin-top: calc(28 * var(--su)); }
+  .contato__vias .botao { justify-content: center; }
+  .contato__fone { align-self: center; padding: 13px 8px; }
+  .contato__fone::after { bottom: 8px; }
+  .ficha { margin-top: calc(56 * var(--su)); }
+  .ficha__enviar { justify-self: stretch; justify-content: center; }
+  .ficha__ok { font-size: calc(24 * var(--su)); }
+}

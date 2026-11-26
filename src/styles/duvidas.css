@@ -1,0 +1,37 @@
+/* DÚVIDAS: o título à esquerda e as perguntas em sanfona à direita. O painel abre pela altura (grid 0fr → 1fr) e a
+   resposta sai do fosco. */
+.duvidas { padding: var(--folga) 0; }
+.duvidas__grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(64 * var(--su)); align-items: start; }
+.duvidas__titulo { position: sticky; top: calc(120 * var(--su)); }
+.duvidas__lista { border-top: 1px solid var(--fio); }
+.duvida { border-bottom: 1px solid var(--fio); }
+.duvida__h { font: inherit; }
+.duvida__botao { display: flex; align-items: center; justify-content: space-between; gap: calc(24 * var(--su)); width: 100%; padding: calc(26 * var(--su)) 0; border: 0; background: none; cursor: pointer; text-align: left; font: 500 max(18px, calc(20 * var(--su)))/1.3 var(--sans); color: var(--titulo); transition: color 0.3s var(--out), opacity var(--dur-s) var(--out); }
+.duvida__botao:active { opacity: 0.6; }
+.duvida__botao:focus-visible { outline-offset: -2px; }
+/* o sinal: dois traços; aberta, o de pé deita */
+.duvida__sinal { position: relative; flex: none; width: calc(18 * var(--su)); height: calc(18 * var(--su)); opacity: 0.55; transition: opacity 0.3s var(--out), rotate 0.5s var(--out); }
+.duvida__sinal::before, .duvida__sinal::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: currentColor; transition: rotate 0.5s var(--out); }
+.duvida__sinal::after { rotate: 90deg; }
+.duvida__botao[aria-expanded='true'] .duvida__sinal { opacity: 1; }
+.duvida__botao[aria-expanded='true'] .duvida__sinal::after { rotate: 0deg; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .duvida__botao:hover .duvida__sinal { opacity: 1; }
+  html:not(.is-scrolling) .duvida__botao[aria-expanded='false']:hover .duvida__sinal { rotate: 90deg; }
+}
+
+.duvida__painel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.55s var(--out), visibility 0s 0.55s; }
+.duvida__miolo { overflow: hidden; min-height: 0; }
+.duvida__miolo p { margin: 0; padding: 0 calc(48 * var(--su)) calc(28 * var(--su)) 0; max-width: 36em; font: 400 var(--f-corpo)/1.55 var(--sans); color: var(--texto); text-wrap: pretty; opacity: 0; filter: blur(calc(6 * var(--su))); transition: opacity 0.3s var(--out), filter 0.3s var(--out); }
+.duvida.is-aberta .duvida__painel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.55s var(--out), visibility 0s; }
+.duvida.is-aberta .duvida__miolo p { opacity: 1; filter: none; transition: opacity 0.6s var(--out) 0.12s, filter 0.6s var(--out) 0.12s; }
+/* sem JS, tudo aberto */
+html:not(.js) .duvida__painel { grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) .duvida__miolo p { opacity: 1; filter: none; }
+
+@media (max-width: 899px) {
+  .duvidas__grade { display: block; }
+  .duvidas__titulo { position: static; margin-bottom: calc(28 * var(--su)); }
+  .duvida__botao { padding: calc(20 * var(--su)) 0; font-size: 17px; }
+  .duvida__miolo p { padding-right: 0; }
+}
